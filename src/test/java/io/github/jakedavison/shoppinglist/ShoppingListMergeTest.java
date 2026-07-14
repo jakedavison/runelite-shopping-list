@@ -2,14 +2,14 @@ package io.github.jakedavison.shoppinglist;
 
 import io.github.jakedavison.shoppinglist.data.ShoppingList;
 import io.github.jakedavison.shoppinglist.data.ShoppingListItem;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-class ShoppingListMergeTest {
+public class ShoppingListMergeTest {
 
 	@Test
-	void addItem_mergesQty_whenItemAlreadyPresent() {
+	public void addItem_mergesQty_whenItemAlreadyPresent() {
 		ShoppingList list = new ShoppingList("test");
 		list.addItem(new ShoppingListItem(314, "Feather", 100));
 		list.addItem(new ShoppingListItem(314, "Feather", 50));
@@ -19,7 +19,7 @@ class ShoppingListMergeTest {
 	}
 
 	@Test
-	void addItem_distinctItems_keptSeparately() {
+	public void addItem_distinctItems_keptSeparately() {
 		ShoppingList list = new ShoppingList("test");
 		list.addItem(new ShoppingListItem(314, "Feather", 100));
 		list.addItem(new ShoppingListItem(560, "Mind rune", 500));
@@ -28,7 +28,7 @@ class ShoppingListMergeTest {
 	}
 
 	@Test
-	void addItemQty_adjustsExistingTarget() {
+	public void addItemQty_adjustsExistingTarget() {
 		ShoppingList list = new ShoppingList("test");
 		list.addItem(new ShoppingListItem(314, "Feather", 100));
 		list.addItemQty(314, 25);
@@ -36,7 +36,7 @@ class ShoppingListMergeTest {
 	}
 
 	@Test
-	void removeItem_removesById() {
+	public void removeItem_removesById() {
 		ShoppingList list = new ShoppingList("test");
 		list.addItem(new ShoppingListItem(314, "Feather", 100));
 		list.removeItem(314);

@@ -1,17 +1,14 @@
 package io.github.jakedavison.shoppinglist;
 
-import io.github.jakedavison.shoppinglist.data.ItemStatus;
-import io.github.jakedavison.shoppinglist.data.ShoppingList;
 import io.github.jakedavison.shoppinglist.data.ShoppingListData;
-import io.github.jakedavison.shoppinglist.data.ShoppingListItem;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-class ShoppingListDataTest {
+public class ShoppingListDataTest {
 
 	@Test
-	void addList_setsActive_whenNoneActive() {
+	public void addList_setsActive_whenNoneActive() {
 		ShoppingListData data = new ShoppingListData();
 		data.addList(" herbs");
 		assertTrue(data.hasList(" herbs"));
@@ -19,7 +16,7 @@ class ShoppingListDataTest {
 	}
 
 	@Test
-	void deleteList_fallsBackToRemainingList() {
+	public void deleteList_fallsBackToRemainingList() {
 		ShoppingListData data = new ShoppingListData();
 		data.addList("A");
 		data.addList("B");
@@ -29,7 +26,7 @@ class ShoppingListDataTest {
 	}
 
 	@Test
-	void renameList_preservesActive() {
+	public void renameList_preservesActive() {
 		ShoppingListData data = new ShoppingListData();
 		data.addList("old");
 		data.renameList("old", "new");
@@ -39,7 +36,7 @@ class ShoppingListDataTest {
 	}
 
 	@Test
-	void deleteLastList_clearsActive() {
+	public void deleteLastList_clearsActive() {
 		ShoppingListData data = new ShoppingListData();
 		data.addList("only");
 		data.deleteList("only");

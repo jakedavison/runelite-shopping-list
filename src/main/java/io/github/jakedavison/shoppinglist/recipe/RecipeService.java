@@ -79,7 +79,7 @@ public class RecipeService {
 
 	private Optional<Recipe> parseRecipeFromWikitext(int outputItemId, String outputName, String json) {
 		try {
-			JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+			JsonObject root = new JsonParser().parse(json).getAsJsonObject();
 			JsonObject parse = root.getAsJsonObject("parse");
 			if (parse == null) {
 				return Optional.empty();

@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.PluginPanel;
 
+import javax.inject.Inject;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -29,6 +30,7 @@ public class ShoppingListPanel extends PluginPanel {
 	private final JPanel itemContainer;
 	private final JLabel emptyHint;
 
+	@Inject
 	public ShoppingListPanel(ShoppingListStore store, ItemManager itemManager, RecipeService recipeService) {
 		super(false);
 		this.store = store;

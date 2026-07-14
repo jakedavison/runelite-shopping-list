@@ -3,28 +3,28 @@ package io.github.jakedavison.shoppinglist;
 import io.github.jakedavison.shoppinglist.data.ItemStatus;
 import io.github.jakedavison.shoppinglist.data.ShoppingList;
 import io.github.jakedavison.shoppinglist.data.ShoppingListItem;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-class ShoppingListItemTest {
+public class ShoppingListItemTest {
 
 	@Test
-	void newItem_isNeeded() {
+	public void newItem_isNeeded() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 100);
 		assertEquals(ItemStatus.NEEDED, item.getStatus());
 		assertEquals(0, item.getAcquiredQty());
 	}
 
 	@Test
-	void markPending_setsStatusFromNeeded() {
+	public void markPending_setsStatusFromNeeded() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 100);
 		item.markPending();
 		assertEquals(ItemStatus.PENDING, item.getStatus());
 	}
 
 	@Test
-	void markPending_doesNotOverrideAcquired() {
+	public void markPending_doesNotOverrideAcquired() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 100);
 		item.markAcquired();
 		item.markPending();
@@ -32,7 +32,7 @@ class ShoppingListItemTest {
 	}
 
 	@Test
-	void markAcquired_setsAcquiredQtyToTarget() {
+	public void markAcquired_setsAcquiredQtyToTarget() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 100);
 		item.markAcquired();
 		assertEquals(100, item.getAcquiredQty());
@@ -40,7 +40,7 @@ class ShoppingListItemTest {
 	}
 
 	@Test
-	void uncheck_resetsToNeeded() {
+	public void uncheck_resetsToNeeded() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 100);
 		item.markAcquired();
 		item.uncheck();
@@ -49,7 +49,7 @@ class ShoppingListItemTest {
 	}
 
 	@Test
-	void setAcquiredQty_meetsTarget_marksAcquired() {
+	public void setAcquiredQty_meetsTarget_marksAcquired() {
 		ShoppingList list = new ShoppingList("test");
 		list.addItem(new ShoppingListItem(314, "Feather", 100));
 
@@ -64,7 +64,7 @@ class ShoppingListItemTest {
 	}
 
 	@Test
-	void addTargetQty_neverGoesNegative() {
+	public void addTargetQty_neverGoesNegative() {
 		ShoppingListItem item = new ShoppingListItem(314, "Feather", 5);
 		item.addTargetQty(-100);
 		assertEquals(0, item.getTargetQty());

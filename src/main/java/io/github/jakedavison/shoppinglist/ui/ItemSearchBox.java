@@ -110,12 +110,15 @@ public class ItemSearchBox extends JTextField {
 
 	private void showPickerPopup(List<ItemPick> picks) {
 		javax.swing.JPopupMenu menu = new javax.swing.JPopupMenu();
+		menu.setFocusable(false);
 		for (ItemPick p : picks) {
 			javax.swing.JMenuItem item = new javax.swing.JMenuItem(p.name() + " (#" + p.itemId() + ")");
+			item.setFocusable(false);
 			item.addActionListener(e -> firePick(p));
 			menu.add(item);
 		}
 		menu.show(this, 0, getHeight());
+		requestFocusInWindow();
 	}
 
 	private void firePick(ItemPick pick) {

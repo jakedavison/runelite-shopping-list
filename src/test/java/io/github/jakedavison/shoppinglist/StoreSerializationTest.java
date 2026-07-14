@@ -2,15 +2,18 @@ package io.github.jakedavison.shoppinglist;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.stream.JsonReader;
 import io.github.jakedavison.shoppinglist.data.ItemStatus;
 import io.github.jakedavison.shoppinglist.data.ShoppingList;
 import io.github.jakedavison.shoppinglist.data.ShoppingListData;
 import io.github.jakedavison.shoppinglist.data.ShoppingListItem;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.io.StringReader;
 
-class StoreSerializationTest {
+import static org.junit.Assert.*;
+
+public class StoreSerializationTest {
 
 	private Gson gson() {
 		return new GsonBuilder()
@@ -19,7 +22,7 @@ class StoreSerializationTest {
 	}
 
 	@Test
-	void roundTrip_preservesAllFields() {
+	public void roundTrip_preservesAllFields() {
 		ShoppingListData original = new ShoppingListData();
 		original.addList("Herbs");
 		original.addList("Runes");
@@ -48,7 +51,7 @@ class StoreSerializationTest {
 	}
 
 	@Test
-	void roundTrip_emptyData_doesNotThrow() {
+	public void roundTrip_emptyData_doesNotThrow() {
 		ShoppingListData data = new ShoppingListData();
 		Gson gson = gson();
 		String json = gson.toJson(data);
@@ -58,12 +61,10 @@ class StoreSerializationTest {
 	}
 
 	@Test
-	void parse_malformedJson_adapterReturnsDefault() {
-		ItemStatus.Adapter adapter = new ItemStatus.Adapter();
-		assertDoesNotThrow(() -> {
-			com.google.gson.stream.JsonReader reader = new com.google.gson.stream.JsonReader(new java.io.StringReader("\"GARBAGE\""));
-			ItemStatus result = adapter.read(reader);
-			assertEquals(ItemStatus.NEEDED, result);
-		});
+	public void parse_malformedJson_adapterReturnsDefault() throws Exception {
+		final ItemStatus.Adapter adapter = new ItemStatus.Adapter();
+		JsonReader reader = new JsonReader(new StringReader("\"GARBAGE\""));
+		ItemStatus result = adapter.read(reader);
+		assertEquals(ItemStatus.NEEDED, result);
 	}
 }
